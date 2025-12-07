@@ -1,0 +1,18 @@
+h1 {
+  display: flex;
+  justify-content: center;
+}
+
+#app {
+  display: flex;
+  justify-content: space-around;
+}
+
+.eList {
+  list-style-type: none;
+  font-size: large;
+}
+
+li {
+  margin-bottom: 10px;
+}
