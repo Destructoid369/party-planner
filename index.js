@@ -17,32 +17,36 @@ app.appendChild(listTitle2);
 app.appendChild(eventDetails);
 
 const getAPI = async () => {
-  const response = await fetch(
-    `https://fsa-crud-2aa9294fe819.herokuapp.com/api/2150-FTB-CT-WEB-PT/events`
-  );
-  const jsonObj = await response.json();
-  const events = jsonObj.data;
-  console.log(events);
+  try {
+    const response = await fetch(
+      `https://fsa-crud-2aa9294fe819.herokuapp.com/api/2150-FTB-CT-WEB-PT/events`
+    );
+    const jsonObj = await response.json();
+    const events = jsonObj.data;
+    console.log(events);
 
-  events.forEach((item) => {
-    /*console.log(item.id);
+    events.forEach((item) => {
+      /*console.log(item.id);
     console.log(item.name);
     console.log(item.description);
     console.log(item.date);
     console.log(item.location);*/
-    const li = document.createElement(`li`);
-    li.innerText = item.name;
-    li.addEventListener(`click`, () => {
-      eventDetails.innerHTML = `
+      const li = document.createElement(`li`);
+      li.innerText = item.name;
+      li.addEventListener(`click`, () => {
+        eventDetails.innerHTML = `
     <h3>${item.name}</h3>
     <p><strong>Description:</strong> ${item.description}</p>
     <p><strong>Date:</strong> ${item.date}</p>
     <p><strong>Location:</strong> ${item.location}</p>
   `;
+      });
+      const ul = document.querySelector(`.eList`);
+      ul.append(li);
     });
-    const ul = document.querySelector(`.eList`);
-    ul.append(li);
-  });
+  } catch (err) {
+    console.log(`ERROR:`, err);
+  }
 };
 
 getAPI();
